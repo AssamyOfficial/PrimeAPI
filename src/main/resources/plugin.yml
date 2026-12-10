@@ -1,0 +1,6 @@
+name: PrimeAPI
+version: 1.0.0
+main: corp.prime.api.PrimeAPIPlugin
+api-version: '1.20.6'
+author: PrimeDev
+description: Shared public integration contracts for PRIME plugins
