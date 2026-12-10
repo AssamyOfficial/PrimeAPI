@@ -202,15 +202,18 @@ Before publishing a release:
 
 Each published release must provide a real user-facing improvement, bug fix, compatibility update, or meaningful maintenance change. Do not bump versions solely to create activity or imply a ranking guarantee.
 
-## 12. Documentation and publishing
+## 12. Documentation, CI, and publishing
 
 Each repository should contain, as applicable:
 
 - `README.md` — purpose, features, requirements, installation, commands, permissions, configuration, compatibility, support contacts.
-- `CHANGELOG.md` — user-visible changes by version.
+- `CHANGELOG.md` — user-visible changes by version, including an `Unreleased` section during development.
 - `LICENSE` — project license.
 - `docs/` — detailed guides and integration notes where needed.
 - Compatibility matrix — tested Minecraft/server/API/dependency versions.
+- `.github/workflows/build.yml` — Java 21 Maven clean verification and a downloadable JAR artifact.
+
+New repositories should follow `docs/PLUGIN_TEMPLATE.md`. CI success is a build gate, not a substitute for runtime server testing.
 
 Release pages and plugin-site descriptions must use consistent naming, screenshots, feature descriptions, version requirements, and PrimeDev contacts. Never advertise an untested feature or platform as supported.
 
