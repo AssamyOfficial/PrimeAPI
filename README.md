@@ -20,36 +20,36 @@ PrimeAPI поставляется как лёгкий серверный биб�
 
 ## Установка
 
-1. Соберите проект командой `mvn clean package`.
-2. Поместите `PrimeAPI-1.0.0.jar` в папку `plugins`.
+1. Скачайте `PrimeAPI-1.0.0.jar` из опубликованного GitHub Release.
+2. Поместите JAR в папку `plugins`.
 3. Перезапустите сервер.
-4. Плагины, которым нужна интеграция, должны объявлять PrimeAPI как `softdepend` и проверять его наличие перед загрузкой классов API.
 
-Самостоятельным плагинам PRIME не требуется устанавливать PrimeAPI.
+Самостоятельным плагинам PRIME не требуется устанавливать PrimeAPI. Плагины, использующие API, должны объявлять PrimeAPI как `softdepend`, проверять его наличие до загрузки API-интеграции и сохранять fallback, если интеграция необязательна.
 
-## Подключение в Maven
+## Подключение в Maven через JitPack
 
-Добавьте репозиторий PaperMC и зависимость:
+Текущий опубликованный Git-тег репозитория называется `PrimeAPI`. Поэтому потребители используют именно эту версию координаты JitPack:
 
 ```xml
 <repositories>
     <repository>
-        <id>papermc</id>
-        <url>https://repo.papermc.io/repository/maven-public/</url>
+        <id>jitpack</id>
+        <url>https://jitpack.io</url>
     </repository>
 </repositories>
 
 <dependencies>
     <dependency>
-        <groupId>corp.prime</groupId>
+        <groupId>com.github.AssamyOfficial</groupId>
         <artifactId>PrimeAPI</artifactId>
-        <version>1.0.0</version>
+        <version>PrimeAPI</version>
         <scope>provided</scope>
+        <optional>true</optional>
     </dependency>
 </dependencies>
 ```
 
-Не включайте копию PrimeAPI внутрь JAR потребителя: общие API-типы должны иметь единый classloader и идентичность классов.
+Не включайте копию PrimeAPI внутрь JAR потребителя: общие API-типы должны иметь единый classloader и идентичность классов. При создании нового Git-тега обновляйте Maven-версию потребителей на точное имя этого тега.
 
 ## API 1.0
 
@@ -63,6 +63,7 @@ PrimeAPI поставляется как лёгкий серверный биб�
 ## Документация
 
 - [PRIME Development Standard](PRIME_DEVELOPMENT_STANDARD.md)
+- [Шаблон нового PRIME-плагина](docs/PLUGIN_TEMPLATE.md)
 - [Архитектура и правила интеграции](docs/ARCHITECTURE.md)
 
 ## Поддержка PrimeDev
