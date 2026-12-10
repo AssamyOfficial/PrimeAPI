@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — Navigation service contract
+
+### Added
+- Shared navigation service contract for PrimeX, P-NAVIGATION, and PrimeMenu.
+- Typed navigation actions, result statuses, and destination entries.
+- Provider selection policy: P-NAVIGATION first, PrimeX built-in navigation as fallback.
+
 ## 1.0.0 — Initial stable API
 
 ### Added
